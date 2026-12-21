@@ -3,371 +3,194 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Портфолио qwertyiisme - Full Stack Developer. Python, Machine Learning, Neural Networks, C++, C# разработчик">
-    <meta name="keywords" content="портфолио, разработчик, Python, Machine Learning, нейронные сети, программирование">
+    <meta name="description" content="qwertyiisme — Full Stack Developer. Python, Machine Learning, Neural Networks, C++, C#.">
+    <meta name="keywords" content="qwertyiisme, портфолио, разработчик, Python, Machine Learning, нейронные сети">
     <meta name="author" content="qwertyiisme">
-    <meta name="theme-color" content="#667eea">
-    
-    <!-- Open Graph / Facebook -->
+    <meta name="theme-color" content="#0b1013">
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Портфолио | qwertyiisme">
-    <meta property="og:description" content="Full Stack Developer - Python, Machine Learning, Neural Networks">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="Портфолио | qwertyiisme">
-    <meta property="twitter:description" content="Full Stack Developer - Python, Machine Learning, Neural Networks">
-    
-    <title>Портфолио | qwertyiisme</title>
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="styles.css" as="style">
-    <link rel="preload" href="script.js" as="script">
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" as="style">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="styles.css">
-    
-    <!-- Fonts -->
+    <meta property="og:title" content="qwertyiisme">
+    <meta property="og:description" content="Full Stack Developer · python · c# · c++ · machine learning · web">
+
+    <title>qwertyiisme</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <!-- Навигация -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-text">&lt;qwertyiisme /&gt;</span>
+    <div class="root entered" id="root">
+        <div class="shader-shell" id="shaderShell" aria-hidden="true" data-ready="false" data-armed="false">
+            <canvas class="shader-canvas" id="bgCanvas"></canvas>
+        </div>
+
+        <header class="topbar">
+            <a class="brand" href="#home">✦ qwertyiisme</a>
+            <div class="topbar__status">
+                <span class="status-dot" aria-hidden="true"></span>
+                open to work
             </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link">Главная</a></li>
-                <li><a href="#about" class="nav-link">О себе</a></li>
-                <li><a href="#skills" class="nav-link">Навыки</a></li>
-                <li><a href="#contact" class="nav-link">Контакты</a></li>
-            </ul>
-            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
-                <span class="theme-icon">🌙</span>
+        </header>
+
+        <div class="stage">
+            <div class="shell">
+                <div class="container">
+                    <section id="home" class="screen screen--hero">
+                        <div class="hero anim-up">
+                            <div class="hero__avatar">
+                                <img src="avatarca.jpg" alt="qwertyiisme" class="hero__avatar-img">
+                            </div>
+
+                            <p class="hero__eyebrow">full stack developer</p>
+                            <h1 class="hero__name">qwertyiisme</h1>
+                            <p class="hero__bio">
+                                Создаю современные веб-приложения, Telegram-ботов и ML-инструменты.
+                            </p>
+                            <p class="hero__stack">python · c# · c++ · machine learning · web</p>
+
+                            <div class="hero__links">
+                                <a href="https://discord.com/users/1213948835294879774" class="btn btn--filled" target="_blank" rel="noreferrer" aria-label="Discord" title="Discord">
+                                    <span class="btn__icon">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.319 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.291.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.331c-1.182 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.42 0 1.332-.955 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.096 2.157 2.42 0 1.332-.946 2.418-2.157 2.418Z"/>
+                                        </svg>
+                                    </span>
+                                    <span>Discord</span>
+                                </a>
+                                <a href="https://github.com/qwertyiisme" class="btn btn--tonal" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
+                                    <span class="btn__icon">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M12 2.75C6.9 2.75 2.75 6.96 2.75 12.15c0 4.15 2.63 7.65 6.28 8.9.46.08.63-.2.63-.44v-1.64c-2.58.57-3.12-1.13-3.12-1.13-.42-1.09-1.04-1.38-1.04-1.38-.85-.6.07-.59.07-.59.95.07 1.45.99 1.45.99.84 1.48 2.21 1.05 2.76.8.09-.63.33-1.06.59-1.31-2.06-.24-4.22-1.06-4.22-4.72 0-1.04.36-1.89.97-2.55-.09-.24-.41-1.21.09-2.51 0 0 .79-.26 2.43.89a8.2 8.2 0 0 1 4.72 0c1.64-1.15 2.43-.89 2.43-.89.5 1.3.18 2.27.09 2.51.61.66.97 1.51.97 2.55 0 3.67-2.17 4.48-4.23 4.71.33.3.63.89.63 1.79v2.48c0 .24.17.52.64.44a9.25 9.25 0 0 0 6.36-8.9c0-5.19-4.15-9.4-9.25-9.4Z"/>
+                                        </svg>
+                                    </span>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <a href="#about" class="scroll-hint" aria-label="Листай вниз">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M6 9l6 6 6-6"></path>
+                            </svg>
+                            <span>листай вниз</span>
+                        </a>
+                    </section>
+
+                    <section id="about" class="screen screen--about">
+                        <div class="about-wrap anim-up-late">
+                            <div class="section__head">
+                                <span class="section__num">01</span>
+                                <h2 class="section__title">about</h2>
+                            </div>
+
+                            <div class="about-grid">
+                                <article class="panel panel--wide">
+                                    <p class="card__eyebrow">кто я</p>
+                                    <h3 class="panel__title">Строю интерфейсы, ботов и нейросети.</h3>
+                                    <p class="panel__desc">
+                                        Мне интересны проекты на стыке веба, автоматизации и машинного обучения.
+                                        Делаю понятные интерфейсы, Telegram-инструменты и небольшие утилиты, которые решают конкретные задачи.
+                                    </p>
+                                    <div class="panel__line" aria-hidden="true"></div>
+                                    <p class="panel__note">открыт к интересным проектам и сотрудничеству</p>
+                                </article>
+
+                                <article class="panel">
+                                    <p class="card__eyebrow">стек</p>
+                                    <div class="card__chips">
+                                        <span class="chip">python</span>
+                                        <span class="chip">c#</span>
+                                        <span class="chip">c++</span>
+                                        <span class="chip">machine learning</span>
+                                        <span class="chip">neural networks</span>
+                                        <span class="chip">web</span>
+                                        <span class="chip">telegram bots</span>
+                                    </div>
+                                </article>
+
+                                <article class="panel">
+                                    <p class="card__eyebrow">связь</p>
+                                    <div class="link-list">
+                                        <a href="https://discord.com/users/1213948835294879774" target="_blank" rel="noreferrer">discord <span>↗</span></a>
+                                        <a href="https://github.com/qwertyiisme" target="_blank" rel="noreferrer">github <span>↗</span></a>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <footer class="footer">
+                                <div class="footer__meta">
+                                    <span>qwertyiisme</span>
+                                    <span class="footer__dot">·</span>
+                                    <span>2026</span>
+                                </div>
+                                <div class="footer__links">
+                                    <a href="https://discord.com/users/1213948835294879774" target="_blank" rel="noreferrer">discord</a>
+                                    <a href="https://github.com/qwertyiisme" target="_blank" rel="noreferrer">github</a>
+                                </div>
+                            </footer>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <nav class="slide-dots" aria-label="Слайды">
+            <button class="slide-dot is-active" type="button" data-slide="0" aria-label="Слайд 1" aria-current="true"></button>
+            <button class="slide-dot" type="button" data-slide="1" aria-label="Слайд 2"></button>
+        </nav>
+
+        <div class="music-island" id="musicIsland" data-base="">
+            <button class="music-island__toggle" id="musicToggle" type="button" aria-label="Включить музыку" aria-pressed="false">
+                <img class="music-island__cover" id="musicCover" alt="" width="38" height="38">
+                <svg class="music-island__icon music-island__icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.02-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/>
+                </svg>
+                <svg class="music-island__icon music-island__icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1.2"/>
+                    <rect x="14" y="5" width="4" height="14" rx="1.2"/>
+                </svg>
             </button>
-            <button class="menu-toggle" id="menuToggle" aria-label="Меню">
-                <span></span>
-                <span></span>
-                <span></span>
+
+            <div class="music-island__equalizer" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="music-island__meta">
+                <span class="music-island__eyebrow">now playing</span>
+                <span class="music-island__line">
+                    <span class="music-island__title" id="musicTitle">linux champion</span>
+                    <span class="music-island__artist" id="musicArtist">— onda andar</span>
+                </span>
+            </div>
+
+            <button class="music-island__list-toggle" id="musicListToggle" type="button" aria-label="Открыть плейлист" aria-expanded="false" aria-controls="musicPlaylist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7h11M4 12h11M4 17h7"/>
+                    <path d="M18 8v8.1a2.4 2.4 0 1 1-1.5-2.2V6l3.5-.8V8"/>
+                </svg>
             </button>
-        </div>
-    </nav>
 
-    <!-- Главная секция -->
-    <section id="home" class="hero">
-        <div class="hero-background">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-            <div class="gradient-orb orb-3"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    <span class="greeting">Привет, я</span>
-                    <span class="name">qwertyiisme</span>
-                    <span class="role">Full Stack Developer</span>
-                </h1>
-                <p class="hero-description">
-                    Создаю современные веб-приложения с фокусом на пользовательский опыт и производительность.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-secondary">Связаться</a>
-                </div>
+            <div class="music-island__progress" aria-hidden="true">
+                <span id="musicProgress"></span>
             </div>
-            <div class="hero-visual">
-                <div class="code-window">
-                    <div class="code-header">
-                        <span class="code-dot red"></span>
-                        <span class="code-dot yellow"></span>
-                        <span class="code-dot green"></span>
-                        <span class="code-title">terminal</span>
-                    </div>
-                    <div class="code-content">
-                        <div class="code-line">
-                            <span class="code-prompt">$</span>
-                            <span class="code-text typing" id="typingText"></span>
-                            <span class="cursor">|</span>
-                        </div>
-                    </div>
+
+            <div class="music-playlist" id="musicPlaylist" hidden>
+                <div class="music-playlist__head">
+                    <span>playlist</span>
+                    <span class="music-playlist__count" id="musicCount">1 трек</span>
                 </div>
+                <div class="music-playlist__tracks" id="musicPlaylistTracks"></div>
             </div>
+
+            <audio id="siteAudio" preload="metadata"></audio>
         </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-        </div>
-    </section>
+    </div>
 
-    <!-- О себе -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">01.</span>
-                О себе
-            </h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        Python-разработчик с 3-летним опытом. Специализируюсь на создании 
-                        утилит, автоматизации и работе с нейронными сетями. Активно изучаю C++ и C# 
-                        для расширения своих возможностей.
-                    </p>
-                    <p>
-                        Увлекаюсь машинным обучением и экспериментирую с различными подходами к созданию 
-                        нейронных сетей. В планах — разработка собственной локальной нейронной сети 
-                        для решения практических задач.
-                    </p>
-                    <div class="tech-list">
-                        <span class="tech-item">Python</span>
-                        <span class="tech-item">Machine Learning</span>
-                        <span class="tech-item">Neural Networks</span>
-                        <span class="tech-item">C++</span>
-                        <span class="tech-item">C#</span>
-                        <span class="tech-item">TensorFlow</span>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="image-wrapper">
-                        <img src="avatarca.jpg" alt="qwertyiisme" class="avatar-image">
-                        <div class="image-border"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Навыки -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">02.</span>
-                Технологии и навыки
-            </h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Python & ML</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-icon">🐍</div>
-                            <span class="skill-name">Python</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🤖</div>
-                            <span class="skill-name">Telegram BotAPI</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">👤</div>
-                            <span class="skill-name">Telegram UserBot</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🧠</div>
-                            <span class="skill-name">Neural Networks</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">⚙️</div>
-                            <span class="skill-name">TensorFlow / PyTorch</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="30"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">📊</div>
-                            <span class="skill-name">NumPy / Pandas</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Изучаю</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-icon">⚡</div>
-                            <span class="skill-name">C++</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="50"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🔷</div>
-                            <span class="skill-name">C#</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="45"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🌐</div>
-                            <span class="skill-name">JavaScript</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="40"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🟢</div>
-                            <span class="skill-name">Node.js</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="35"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Экзотика 😄</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-icon">🧠</div>
-                            <span class="skill-name">Brainfuck</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="1"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🐍</div>
-                            <span class="skill-name">Malbolge</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="0"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🎨</div>
-                            <span class="skill-name">Whitespace</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="0"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🍕</div>
-                            <span class="skill-name">Piet</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="0"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="skill-category">
-                    <h3 class="skill-category-title">Инструменты</h3>
-                    <div class="skill-items">
-                        <div class="skill-item">
-                            <div class="skill-icon">🐳</div>
-                            <span class="skill-name">Docker</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="30"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🔧</div>
-                            <span class="skill-name">Git</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">📦</div>
-                            <span class="skill-name">PyInstaller</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-icon">🖥️</div>
-                            <span class="skill-name">Linux</span>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="65"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Контакты -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">03.</span>
-                Связаться со мной
-            </h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <p class="contact-description">
-                        Ищу интересные проекты и возможности для сотрудничества. 
-                        Всегда открыт для обсуждения новых идей и технологий.
-                    </p>
-                    <div class="contact-links">
-                        <a href="mailto:nik.lazarev2011@mail.com" class="contact-link"> <!-- доксеры сосите -->
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                            <span>Email</span>
-                        </a>
-                        <a href="https://github.com/qwertyiisme" class="contact-link" target="_blank" rel="noopener noreferrer">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                            </svg>
-                            <span>GitHub</span>
-                        </a>
-
-                        <a href="https://discord.com/users/1213948835294879774" class="contact-link" target="_blank" rel="noopener noreferrer">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                                <path d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"></path>
-                            </svg>
-                            <span>Discord</span>
-                        </a>
-                    </div>
-                </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Имя</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Сообщение</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Отправить</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Футер -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 qwertyiisme. Создано с ❤️.</p>
-        </div>
-    </footer>
-
+    <script src="playlist.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
-

@@ -3,210 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Проекты qwertyiisme - Clipboard &amp; Mouse Logger, GitHub Searcher, QR Code Generator, Py to EXE Compiler">
-    <meta name="keywords" content="проекты, портфолио, разработчик, Python, qwertyiisme">
+    <meta name="description" content="Проекты qwertyiisme — Clipboard &amp; Mouse Logger, GitHub Searcher, QR Code Generator, Py to EXE Compiler.">
+    <meta name="keywords" content="qwertyiisme, проекты, портфолио, Python, утилиты">
     <meta name="author" content="qwertyiisme">
-    <meta name="theme-color" content="#667eea">
-    <title>Проекты | qwertyiisme</title>
+    <meta name="theme-color" content="#0b1013">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="проекты | qwertyiisme">
+    <meta property="og:description" content="Избранные проекты qwertyiisme">
+
+    <title>проекты | qwertyiisme</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
 
-    <script>
-        document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
-    </script>
-    <style>
-        .projects {
-            padding-top: 7rem;
-        }
-    </style>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <!-- Навигация -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-text">&lt;qwertyiisme /&gt;</span>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="../" class="nav-link">Главная</a></li>
-            </ul>
-            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
-                <span class="theme-icon">🌙</span>
-            </button>
-            <button class="menu-toggle" id="menuToggle" aria-label="Меню">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+    <div class="root entered" id="root">
+        <div class="shader-shell" id="shaderShell" aria-hidden="true" data-ready="false" data-armed="false">
+            <canvas class="shader-canvas" id="bgCanvas"></canvas>
+            <div class="shader-intro"></div>
         </div>
-    </nav>
 
-    <!-- Проекты -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">
-                <span class="title-number">01.</span>
-                Избранные проекты
-            </h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="ClipboardMouseLogger.exe" class="project-link" download>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                            </a>
-                        </div>
-                        <div class="project-placeholder project-1"></div>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">Clipboard & Mouse Logger</h3>
-                        <p class="project-description">
-                            Утилита для мониторинга буфера обмена и отслеживания активности мыши. 
-                            Полезный инструмент для анализа пользовательского поведения и автоматизации задач.
-                        </p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Windows</span>
-                            <span>Utility</span>
-                            <span>Monitoring</span>
-                        </div>
-                    </div>
-                </div>
+        <header class="topbar">
+            <a class="brand" href="../">← qwertyiisme</a>
+            <div class="topbar__status">
+                <span class="status-dot" aria-hidden="true"></span>
+                projects
+            </div>
+        </header>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="GitHub_Searcher_old4.exe" class="project-link" download>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                            </a>
-                        </div>
-                        <div class="project-placeholder project-2"></div>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">GitHub Searcher</h3>
-                        <p class="project-description">
-                            Мощный инструмент для поиска и анализа репозиториев на GitHub. 
-                            Позволяет быстро находить проекты, анализировать код и отслеживать интересные репозитории.
-                        </p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>GitHub API</span>
-                            <span>Search</span>
-                            <span>Analytics</span>
-                        </div>
-                    </div>
-                </div>
+        <div class="stage">
+            <div class="shell">
+                <div class="container">
+                    <section class="screen screen--projects">
+                        <div class="projects-wrap">
+                            <div class="section anim-up">
+                                <div class="section__head">
+                                    <span class="section__num">01</span>
+                                    <h2 class="section__title">проекты</h2>
+                                </div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="https://wdfiles.ru/Ov07" class="project-link" target="_blank" title="Download from загрузить файл">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                            </a>
-                        </div>
-                        <div class="project-placeholder project-3"></div>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">QR Code Generator</h3>
-                        <p class="project-description">
-                            Современный генератор QR-кодов с графическим интерфейсом. Создавайте QR-коды 
-                            для ссылок, текста, контактов с настройкой цветов, размера и уровня коррекции ошибок.
-                        </p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Tkinter</span>
-                            <span>QR Code</span>
-                            <span>GUI</span>
-                        </div>
-                    </div>
-                </div>
+                                <div class="cards">
+                                    <a class="card card--feat" href="ClipboardMouseLogger.exe" download>
+                                        <div class="card__media card__media--1">
+                                            <span class="card__glyph">C:\&gt;</span>
+                                            <span class="card__media-label">clipboard_logger.exe</span>
+                                        </div>
+                                        <p class="card__eyebrow">utility · monitoring</p>
+                                        <h3 class="card__name">Clipboard &amp; Mouse Logger</h3>
+                                        <p class="card__desc">
+                                            Утилита для мониторинга буфера обмена и отслеживания активности мыши.
+                                            Полезный инструмент для анализа пользовательского поведения и автоматизации задач.
+                                        </p>
+                                        <div class="card__chips">
+                                            <span class="chip">python</span>
+                                            <span class="chip">windows</span>
+                                            <span class="chip">utility</span>
+                                            <span class="chip">monitoring</span>
+                                        </div>
+                                        <span class="card__link">скачать →</span>
+                                    </a>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="PyToExeCompiler.exe" class="project-link" download>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                            </a>
+                                    <a class="card" href="GitHub_Searcher_old4.exe" download>
+                                        <div class="card__media card__media--2">
+                                            <span class="card__glyph">$ search</span>
+                                            <span class="card__media-label">github_searcher.exe</span>
+                                        </div>
+                                        <p class="card__eyebrow">github api · search</p>
+                                        <h3 class="card__name">GitHub Searcher</h3>
+                                        <p class="card__desc">
+                                            Инструмент для поиска и анализа репозиториев на GitHub.
+                                            Помогает быстро находить проекты, смотреть код и отслеживать интересные репозитории.
+                                        </p>
+                                        <div class="card__chips">
+                                            <span class="chip">python</span>
+                                            <span class="chip">github api</span>
+                                            <span class="chip">search</span>
+                                            <span class="chip">analytics</span>
+                                        </div>
+                                        <span class="card__link">скачать →</span>
+                                    </a>
+
+                                    <a class="card" href="https://wdfiles.ru/Ov07" target="_blank" rel="noreferrer">
+                                        <div class="card__media card__media--3">
+                                            <span class="card__glyph">[ QR ]</span>
+                                            <span class="card__media-label">qr_generator</span>
+                                        </div>
+                                        <p class="card__eyebrow">desktop app · gui</p>
+                                        <h3 class="card__name">QR Code Generator</h3>
+                                        <p class="card__desc">
+                                            Генератор QR-кодов с графическим интерфейсом. Создавайте QR-коды для ссылок,
+                                            текста и контактов с настройкой цветов, размера и уровня коррекции ошибок.
+                                        </p>
+                                        <div class="card__chips">
+                                            <span class="chip">python</span>
+                                            <span class="chip">tkinter</span>
+                                            <span class="chip">qr code</span>
+                                            <span class="chip">gui</span>
+                                        </div>
+                                        <span class="card__link">открыть →</span>
+                                    </a>
+
+                                    <a class="card" href="PyToExeCompiler.exe" download>
+                                        <div class="card__media card__media--4">
+                                            <span class="card__glyph">py → exe</span>
+                                            <span class="card__media-label">pytoexecompiler.exe</span>
+                                        </div>
+                                        <p class="card__eyebrow">compiler · pyinstaller</p>
+                                        <h3 class="card__name">Py to EXE Compiler</h3>
+                                        <p class="card__desc">
+                                            GUI-компилятор Python в EXE со встроенными библиотеками. Простой способ
+                                            превратить Python-скрипт в исполняемый файл с настройками сборки.
+                                        </p>
+                                        <div class="card__chips">
+                                            <span class="chip">python</span>
+                                            <span class="chip">tkinter</span>
+                                            <span class="chip">pyinstaller</span>
+                                            <span class="chip">compiler</span>
+                                        </div>
+                                        <span class="card__link">скачать →</span>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <footer class="footer">
+                                <div class="footer__meta">
+                                    <span>qwertyiisme</span>
+                                    <span class="footer__dot">·</span>
+                                    <span>2026</span>
+                                </div>
+                                <div class="footer__links">
+                                    <a href="https://discord.com/users/1213948835294879774" target="_blank" rel="noreferrer">discord</a>
+                                    <a href="https://github.com/qwertyiisme" target="_blank" rel="noreferrer">github</a>
+                                </div>
+                            </footer>
                         </div>
-                        <div class="project-placeholder project-4"></div>
-                    </div>
-                    <div class="project-info">
-                        <h3 class="project-title">Py to EXE Compiler</h3>
-                        <p class="project-description">
-                            GUI компилятор Python в EXE с встроенными библиотеками. Простой и удобный инструмент 
-                            для преобразования Python скриптов в исполняемые файлы с настройками сборки.
-                        </p>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>Tkinter</span>
-                            <span>PyInstaller</span>
-                            <span>Compiler</span>
-                        </div>
-                    </div>
+                    </section>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Футер -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 qwertyiisme. Создано с ❤️.</p>
+        <div class="music-island" id="musicIsland" data-base="../">
+            <button class="music-island__toggle" id="musicToggle" type="button" aria-label="Включить музыку" aria-pressed="false">
+                <img class="music-island__cover" id="musicCover" alt="" width="38" height="38">
+                <svg class="music-island__icon music-island__icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.02-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14Z"/>
+                </svg>
+                <svg class="music-island__icon music-island__icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1.2"/>
+                    <rect x="14" y="5" width="4" height="14" rx="1.2"/>
+                </svg>
+            </button>
+
+            <div class="music-island__equalizer" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="music-island__meta">
+                <span class="music-island__eyebrow">now playing</span>
+                <span class="music-island__line">
+                    <span class="music-island__title" id="musicTitle">linux champion</span>
+                    <span class="music-island__artist" id="musicArtist">— onda andar</span>
+                </span>
+            </div>
+
+            <button class="music-island__list-toggle" id="musicListToggle" type="button" aria-label="Открыть плейлист" aria-expanded="false" aria-controls="musicPlaylist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7h11M4 12h11M4 17h7"/>
+                    <path d="M18 8v8.1a2.4 2.4 0 1 1-1.5-2.2V6l3.5-.8V8"/>
+                </svg>
+            </button>
+
+            <div class="music-island__progress" aria-hidden="true">
+                <span id="musicProgress"></span>
+            </div>
+
+            <div class="music-playlist" id="musicPlaylist" hidden>
+                <div class="music-playlist__head">
+                    <span>playlist</span>
+                    <span class="music-playlist__count" id="musicCount">1 трек</span>
+                </div>
+                <div class="music-playlist__tracks" id="musicPlaylistTracks"></div>
+            </div>
+
+            <audio id="siteAudio" preload="metadata"></audio>
         </div>
-    </footer>
+    </div>
 
-    <script>
-        const html = document.documentElement;
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = themeToggle.querySelector('.theme-icon');
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-
-        function updateThemeIcon(theme) {
-            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-        }
-
-        updateThemeIcon(html.getAttribute('data-theme'));
-
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        });
-
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-    </script>
+    <script src="../playlist.js"></script>
+    <script src="../script.js"></script>
 </body>
 </html>
