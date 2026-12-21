@@ -29,6 +29,7 @@ qwertyiisme.github.io/
 ├── script.js       # JavaScript функциональность
 ├── .nojekyll       # Отключение Jekyll для GitHub Pages
 ├── avatarca.jpg    # Аватар
+├── projects/       # Файлы проектов
 └── README.md       # Документация
 ```
 
