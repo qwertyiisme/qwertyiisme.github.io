@@ -652,3 +652,22 @@
     setPlayingState();
     startInitialAutoplay();
 })();
+
+// ============================================
+// Hero stack — hidden projects button
+// ============================================
+
+(function () {
+    'use strict';
+
+    const trigger = document.getElementById('heroStackTrigger');
+    const link = document.getElementById('heroSecretProjects');
+    if (!trigger || !link) return;
+
+    trigger.addEventListener('click', () => {
+        trigger.hidden = true;
+        trigger.setAttribute('aria-expanded', 'true');
+        link.hidden = false;
+        link.focus({ preventScroll: true });
+    });
+})();

@@ -50,7 +50,15 @@
                             <p class="hero__bio">
                                 Создаю современные веб-приложения, Telegram-ботов и ML-инструменты.
                             </p>
-                            <p class="hero__stack">python · c# · c++ · machine learning · web</p>
+                            <div class="hero__stack-wrap">
+                                <button type="button" class="hero__stack" id="heroStackTrigger" aria-controls="heroSecretProjects" aria-expanded="false">python · c# · c++ · machine learning · web</button>
+                                <a class="hero__secret-link" id="heroSecretProjects" href="projects/" hidden>
+                                    <span>проекты</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                                    </svg>
+                                </a>
+                            </div>
 
                             <div class="hero__links">
                                 <a href="https://discord.com/users/1213948835294879774" class="btn btn--filled" target="_blank" rel="noreferrer" aria-label="Discord" title="Discord">
@@ -68,15 +76,6 @@
                                         </svg>
                                     </span>
                                     <span>GitHub</span>
-                                </a>
-                                <a href="projects/" class="btn btn--tonal" aria-label="Проекты" title="Проекты">
-                                    <span class="btn__icon">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M3.5 7.5h6l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19V7.5Z"/>
-                                            <path d="M3.5 7.5V5.5A1.5 1.5 0 0 1 5 4h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v2"/>
-                                        </svg>
-                                    </span>
-                                    <span>проекты</span>
                                 </a>
                             </div>
                         </div>

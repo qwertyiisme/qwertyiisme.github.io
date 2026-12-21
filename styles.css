@@ -368,11 +368,83 @@ button {
     line-height: 1.6;
 }
 
+.hero__stack-wrap {
+    display: grid;
+    min-height: 38px;
+    place-items: center;
+}
+
 .hero__stack {
+    grid-area: 1 / 1;
+    padding: 8px 12px;
+    border-radius: var(--shape-full);
     color: var(--on-surface-variant);
     font-family: var(--mono);
     font-size: .8125rem;
     letter-spacing: .04em;
+    cursor: pointer;
+    transition: color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease-spring);
+}
+
+.hero__stack:hover {
+    color: var(--on-surface);
+    background: color-mix(in srgb, var(--on-surface) 6%, transparent);
+}
+
+.hero__stack:active {
+    transform: scale(.97);
+}
+
+.hero__stack[hidden],
+.hero__secret-link[hidden] {
+    display: none;
+}
+
+.hero__secret-link {
+    display: inline-flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid color-mix(in srgb, var(--primary) 36%, transparent);
+    border-radius: var(--shape-full);
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 9%, transparent);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 10%, transparent);
+    font-family: var(--mono);
+    font-size: .6875rem;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    animation: secretBtnIn .38s var(--ease-spring) both;
+    transition: background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease-spring);
+}
+
+.hero__secret-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+.hero__secret-link:hover {
+    border-color: color-mix(in srgb, var(--primary) 62%, transparent);
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+    transform: translateY(-2px);
+}
+
+.hero__secret-link:active {
+    transform: scale(.96);
+}
+
+@keyframes secretBtnIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .hero__links {
