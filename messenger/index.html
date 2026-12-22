@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="messenger.css?v=20261222-mqtt">
+    <link rel="stylesheet" href="messenger.css?v=20261222-notify">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -40,6 +40,12 @@
                         <i aria-hidden="true"></i>
                         <span id="connectionLabel">подключение…</span>
                     </span>
+                    <button class="messenger-notify" id="notifyButton" type="button" aria-label="Включить уведомления" aria-pressed="false" title="Включить уведомления">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                            <path d="M10 21h4"/>
+                        </svg>
+                    </button>
                     <button class="messenger-refresh" id="refreshButton" type="button" aria-label="Обновить сообщения" title="Обновить">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/>
@@ -93,7 +99,7 @@
 
     <script src="../script.js"></script>
     <script src="vendor/mqtt.min.js?v=5.10.4"></script>
-    <script src="config.js?v=20261222-mqtt"></script>
-    <script src="messenger.js?v=20261222-mqtt"></script>
+    <script src="config.js?v=20261222-notify"></script>
+    <script src="messenger.js?v=20261222-notify"></script>
 </body>
 </html>

@@ -156,6 +156,54 @@ body.messenger-body {
     transform: rotate(-30deg) scale(.94);
 }
 
+.messenger-notify {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
+    border-radius: 50%;
+    color: var(--on-surface-variant);
+    background: color-mix(in srgb, var(--surface-low) 60%, transparent);
+    transition: color .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease-spring), opacity .2s var(--ease);
+}
+
+.messenger-notify svg {
+    width: 14px;
+    height: 14px;
+}
+
+.messenger-notify:hover {
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.messenger-notify:active {
+    transform: scale(.94);
+}
+
+.messenger-notify[aria-pressed="true"] {
+    color: var(--on-primary);
+    border-color: transparent;
+    background: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.messenger-notify[aria-pressed="true"]:hover {
+    color: var(--on-primary);
+    background: color-mix(in srgb, var(--primary) 88%, var(--glow-b));
+}
+
+.messenger-notify:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.messenger-notify:disabled:hover {
+    color: var(--on-surface-variant);
+    background: color-mix(in srgb, var(--surface-low) 60%, transparent);
+}
+
 .messenger-note {
     padding: 9px 20px;
     border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 42%, transparent);

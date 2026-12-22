@@ -11,6 +11,7 @@
         connectionStatus: document.getElementById('connectionStatus'),
         connectionLabel: document.getElementById('connectionLabel'),
         refreshButton: document.getElementById('refreshButton'),
+        notifyButton: document.getElementById('notifyButton'),
         messages: document.getElementById('messages'),
         emptyState: document.getElementById('emptyState'),
         composer: document.getElementById('composer'),
@@ -26,6 +27,7 @@
 
     const STORAGE_NAME = 'qwertyiisme-messenger-name';
     const STORAGE_CLIENT = 'qwertyiisme-messenger-client';
+    const STORAGE_NOTIFICATIONS = 'qwertyiisme-messenger-notifications';
     const MAX_TEXT = 1000;
     const MAX_NAME = 32;
 
@@ -72,6 +74,8 @@
     const seen = new Set();
     let client = null;
     let sending = false;
+    let notificationsEnabled = readStorage(STORAGE_NOTIFICATIONS, '0') === '1';
+    let notificationWorkerPromise = null;
 
     const timeFormatter = new Intl.DateTimeFormat('ru-RU', {
         hour: '2-digit',
@@ -96,6 +100,150 @@
         const text = message || '';
         elements.composerError.textContent = text;
         elements.composerError.hidden = !text;
+    }
+
+    function notificationsSupported() {
+        return typeof window.Notification !== 'undefined';
+    }
+
+    function syncNotifyButton() {
+        if (!elements.notifyButton) return;
+
+        const supported = notificationsSupported();
+        const granted = supported && window.Notification.permission === 'granted';
+        const enabled = supported && granted && notificationsEnabled;
+
+        elements.notifyButton.disabled = !supported;
+        elements.notifyButton.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+
+        let label = 'Включить уведомления';
+        if (!supported) {
+            label = 'Браузер не поддерживает уведомления';
+        } else if (window.Notification.permission === 'denied') {
+            label = 'Уведомления заблокированы в настройках браузера';
+        } else if (enabled) {
+            label = 'Уведомления включены';
+        }
+
+        elements.notifyButton.setAttribute('aria-label', label);
+        elements.notifyButton.title = label;
+    }
+
+    function registerNotificationWorker() {
+        if (!('serviceWorker' in navigator)) {
+            return Promise.resolve(null);
+        }
+
+        if (!notificationWorkerPromise) {
+            notificationWorkerPromise = navigator.serviceWorker
+                .register('sw.js', { scope: './' })
+                .then(() => navigator.serviceWorker.ready)
+                .catch(() => null);
+        }
+
+        return notificationWorkerPromise;
+    }
+
+    function requestNotificationPermission() {
+        if (!notificationsSupported()) {
+            return Promise.resolve('unsupported');
+        }
+
+        try {
+            const result = window.Notification.requestPermission();
+            if (result && typeof result.then === 'function') {
+                return result;
+            }
+        } catch {
+            // Fall through to the callback-based API.
+        }
+
+        return new Promise((resolve) => {
+            try {
+                window.Notification.requestPermission(resolve);
+            } catch {
+                resolve('denied');
+            }
+        });
+    }
+
+    function showSystemNotification(message) {
+        const title = `${message.name || 'гость'} · мессенджер`;
+        const body = message.text.length > 180 ? `${message.text.slice(0, 177)}…` : message.text;
+        const options = {
+            body,
+            tag: 'qwertyiisme-messenger-message',
+            renotify: true,
+            data: { url: '/messenger/' }
+        };
+
+        try {
+            const notification = new window.Notification(title, options);
+            notification.onclick = () => {
+                window.focus();
+                notification.close();
+            };
+            return;
+        } catch {
+            // Mobile Chrome doesn't allow the Notification constructor.
+        }
+
+        registerNotificationWorker()
+            .then((registration) => {
+                if (registration && typeof registration.showNotification === 'function') {
+                    registration.showNotification(title, options).catch(() => {});
+                }
+            })
+            .catch(() => {});
+    }
+
+    async function toggleNotifications() {
+        if (!notificationsSupported()) {
+            showError('Браузер не поддерживает уведомления.');
+            syncNotifyButton();
+            return;
+        }
+
+        if (window.Notification.permission === 'denied') {
+            showError('Уведомления заблокированы в настройках браузера.');
+            syncNotifyButton();
+            return;
+        }
+
+        if (window.Notification.permission === 'default') {
+            const permission = await requestNotificationPermission();
+            if (permission !== 'granted') {
+                notificationsEnabled = false;
+                writeStorage(STORAGE_NOTIFICATIONS, '0');
+                syncNotifyButton();
+                showError('Уведомления не разрешены.');
+                return;
+            }
+            notificationsEnabled = true;
+        } else {
+            notificationsEnabled = !notificationsEnabled;
+        }
+
+        writeStorage(STORAGE_NOTIFICATIONS, notificationsEnabled ? '1' : '0');
+
+        if (notificationsEnabled) {
+            registerNotificationWorker();
+        }
+
+        syncNotifyButton();
+        showError('');
+    }
+
+    function shouldShowNotification(message, retained) {
+        return Boolean(
+            notificationsEnabled
+            && !retained
+            && notificationsSupported()
+            && window.Notification.permission === 'granted'
+            && message
+            && message.clientId !== clientId
+            && (document.hidden || !document.hasFocus())
+        );
     }
 
     function formatTime(value) {
@@ -232,19 +380,26 @@
     }
 
     function receiveMessage(message, forceScroll) {
-        if (!message) return;
+        if (!message) return false;
         const near = isNearBottom();
         const own = message.clientId === clientId;
-        if (insertMessage(message)) {
+        const inserted = insertMessage(message);
+        if (inserted) {
             if (forceScroll || near || own) {
                 requestAnimationFrame(() => scrollToBottom(true));
             }
         }
+        return inserted;
     }
 
-    function handleIncoming(topic, payload) {
+    function handleIncoming(topic, payload, retained) {
         const message = parseMessage(topic, payload);
-        if (message) receiveMessage(message, false);
+        if (!message) return;
+
+        const inserted = receiveMessage(message, false);
+        if (inserted && shouldShowNotification(message, retained)) {
+            showSystemNotification(message);
+        }
     }
 
     function closeClient() {
@@ -324,9 +479,9 @@
             showError('Нет связи с чатом. Проверь соединение.');
         });
 
-        nextClient.on('message', (topic, payload) => {
+        nextClient.on('message', (topic, payload, packet) => {
             if (client !== nextClient) return;
-            handleIncoming(topic, payload);
+            handleIncoming(topic, payload, Boolean(packet && packet.retain));
         });
     }
 
@@ -502,6 +657,17 @@
         if (elements.refreshButton) {
             elements.refreshButton.addEventListener('click', refresh);
         }
+
+        if (elements.notifyButton) {
+            elements.notifyButton.addEventListener('click', toggleNotifications);
+        }
+
+        syncNotifyButton();
+        if (notificationsEnabled && notificationsSupported() && window.Notification.permission === 'granted') {
+            registerNotificationWorker();
+        }
+        window.addEventListener('focus', syncNotifyButton);
+        document.addEventListener('visibilitychange', syncNotifyButton);
 
         connect();
     }
