@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Мини-мессенджер qwertyiisme — публичный чат.">
+    <meta name="theme-color" content="#0b1013">
+    <title>мессенджер — qwertyiisme</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="messenger.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="messenger-body">
+    <div class="shader-shell" id="shaderShell" aria-hidden="true" data-ready="false" data-armed="false">
+        <canvas class="shader-canvas" id="bgCanvas"></canvas>
+    </div>
+
+    <header class="topbar">
+        <a class="brand" href="../">✦ qwertyiisme</a>
+        <div class="topbar__status">
+            <span class="status-dot" aria-hidden="true"></span>
+            public chat
+        </div>
+    </header>
+
+    <main class="messenger-page">
+        <section class="messenger-card" aria-label="Мини-мессенджер">
+            <header class="messenger-head">
+                <div>
+                    <p class="messenger-head__eyebrow">mini messenger</p>
+                    <h1 class="messenger-head__title">мессенджер</h1>
+                </div>
+                <div class="messenger-head__side">
+                    <span class="messenger-status" id="connectionStatus" data-state="connecting" role="status" aria-live="polite">
+                        <i aria-hidden="true"></i>
+                        <span id="connectionLabel">подключение…</span>
+                    </span>
+                    <button class="messenger-refresh" id="refreshButton" type="button" aria-label="Обновить сообщения" title="Обновить">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/>
+                            <path d="M4 4v4h4"/>
+                            <path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/>
+                            <path d="M20 20v-4h-4"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <p class="messenger-note">Публичный чат: сообщения видят все. Не отправляй личные данные.</p>
+
+            <div class="messenger-messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Сообщения">
+                <div class="messenger-empty" id="emptyState">
+                    <span class="messenger-empty__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 5.5h16v11H9l-5 4v-15Z"/>
+                            <path d="M8 10h8M8 13h5"/>
+                        </svg>
+                    </span>
+                    <p class="messenger-empty__title">Пока тихо</p>
+                    <p class="messenger-empty__text">Напиши первым — сообщение появится здесь сразу.</p>
+                </div>
+            </div>
+
+            <form class="messenger-composer" id="composer" novalidate>
+                <div class="messenger-composer__row">
+                    <label class="messenger-field messenger-field--name">
+                        <span class="sr-only">Имя</span>
+                        <input id="nameInput" name="name" type="text" maxlength="32" autocomplete="nickname" placeholder="имя" aria-label="Имя">
+                    </label>
+                    <label class="messenger-field messenger-field--text">
+                        <span class="sr-only">Сообщение</span>
+                        <textarea id="messageInput" name="message" rows="1" maxlength="1000" placeholder="напиши сообщение…" aria-label="Сообщение"></textarea>
+                    </label>
+                    <button class="messenger-send" id="sendButton" type="submit" aria-label="Отправить">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 12h15M13 6l6 6-6 6"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="messenger-error" id="composerError" role="alert" hidden></p>
+                <div class="messenger-composer__meta">
+                    <span id="composerHint">Enter — отправить · Shift+Enter — новая строка</span>
+                    <span id="charCount">0 / 1000</span>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="../script.js"></script>
+    <script src="config.js"></script>
+    <script src="messenger.js"></script>
+</body>
+</html>

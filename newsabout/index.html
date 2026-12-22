@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="newsabout — канал обновлений и информация о qwertyiisme.">
+    <meta name="theme-color" content="#0b1013">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>newsabout — qwertyiisme</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="newsabout.css?v=20261222-2">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+</head>
+<body>
+    <div class="shader-shell" id="shaderShell" aria-hidden="true" data-ready="false" data-armed="false">
+        <canvas class="shader-canvas" id="bgCanvas"></canvas>
+    </div>
+
+    <header class="topbar">
+        <a class="brand" href="../">✦ qwertyiisme</a>
+        <div class="topbar__status">
+            <span class="status-dot" aria-hidden="true"></span>
+            newsabout
+        </div>
+    </header>
+
+    <main class="newsabout-page">
+        <section class="newsabout-hero">
+            <p class="newsabout-hero__eyebrow">канал / обо мне</p>
+            <h1 class="newsabout-hero__title">newsabout</h1>
+            <p class="newsabout-hero__desc">
+                Новости и обновления сайта.
+            </p>
+        </section>
+
+        <div class="newsabout-grid">
+            <section class="newsabout-feed" aria-labelledby="newsFeedTitle">
+                <div class="newsabout-feed__head">
+                    <h2 class="newsabout-feed__title" id="newsFeedTitle">лента</h2>
+                    <span class="newsabout-feed__count" id="newsCount">0 записей</span>
+                </div>
+                <div id="newsFeed"></div>
+            </section>
+
+            <aside class="panel newsabout-about" aria-labelledby="aboutMeTitle">
+                <div class="newsabout-about__avatar">
+                    <img src="../avatarca.jpg" alt="qwertyiisme">
+                </div>
+                <div>
+                    <h2 class="newsabout-about__name" id="aboutMeTitle">qwertyiisme</h2>
+                    <p class="newsabout-about__role">full stack developer</p>
+                </div>
+                <p class="newsabout-about__text">
+                    Создаю современные веб-приложения, Telegram-ботов и ML-инструменты. Интересуюсь проектами на стыке веба, автоматизации и машинного обучения.
+                </p>
+                <div class="card__chips">
+                    <span class="chip">python</span>
+                    <span class="chip">c#</span>
+                    <span class="chip">c++</span>
+                    <span class="chip">machine learning</span>
+                    <span class="chip">web</span>
+                </div>
+                <div class="link-list">
+                    <a href="https://discord.com/users/1213948835294879774" target="_blank" rel="noreferrer">discord <span>↗</span></a>
+                    <a href="https://github.com/qwertyiisme" target="_blank" rel="noreferrer">github <span>↗</span></a>
+                    <a href="../messenger/">web messsenger <span>↗</span></a>
+                    <a href="../projects/">проекты <span>↗</span></a>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="newsabout-footer">
+            <div class="footer__meta">
+                <span>qwertyiisme</span>
+                <span class="footer__dot">·</span>
+                <span>2026</span>
+            </div>
+            <div class="footer__links">
+                <a href="../">главная</a>
+                <a href="../messenger/">web messsenger</a>
+                <a href="../projects/">проекты</a>
+                <a href="https://discord.com/users/1213948835294879774" target="_blank" rel="noreferrer">discord</a>
+                <a href="https://github.com/qwertyiisme" target="_blank" rel="noreferrer">github</a>
+            </div>
+        </footer>
+    </main>
+
+    <script src="../script.js"></script>
+    <script src="news.js?v=20261222-2"></script>
+    <script src="newsabout.js?v=20261222-2"></script>
+</body>
+</html>
