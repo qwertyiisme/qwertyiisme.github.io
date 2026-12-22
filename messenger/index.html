@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="messenger.css">
+    <link rel="stylesheet" href="messenger.css?v=20261222-mqtt">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -51,7 +51,7 @@
                 </div>
             </header>
 
-            <p class="messenger-note">Публичный чат: сообщения видят все. Не отправляй личные данные.</p>
+            <p class="messenger-note">Публичный чат: сообщения видят все, история хранится около 12 часов. Не отправляй личные данные.</p>
 
             <div class="messenger-messages" id="messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Сообщения">
                 <div class="messenger-empty" id="emptyState">
@@ -92,7 +92,8 @@
     </main>
 
     <script src="../script.js"></script>
-    <script src="config.js"></script>
-    <script src="messenger.js"></script>
+    <script src="vendor/mqtt.min.js?v=5.10.4"></script>
+    <script src="config.js?v=20261222-mqtt"></script>
+    <script src="messenger.js?v=20261222-mqtt"></script>
 </body>
 </html>

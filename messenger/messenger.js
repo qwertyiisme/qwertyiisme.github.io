@@ -1,6 +1,6 @@
 // ============================================
-// mini messenger — frontend
-// Works with qwertyiisme-messenger-backend (REST + SSE)
+// mini messenger — static frontend
+// Transport: public MQTT over WebSocket (no separate server)
 // ============================================
 
 (function () {
@@ -29,34 +29,11 @@
     const MAX_TEXT = 1000;
     const MAX_NAME = 32;
 
-    const params = new URLSearchParams(window.location.search);
-
-    function resolveApiBase() {
-        const override = (params.get('api') || '').trim();
-        if (override && /^https?:\/\//i.test(override)) {
-            return override.replace(/\/+$/, '');
-        }
-
-        const configured = (config.apiBase || '').trim();
-        if (configured) return configured.replace(/\/+$/, '');
-
-        const host = window.location.hostname;
-        const isLocal = host === 'localhost'
-            || host === '127.0.0.1'
-            || host === '[::1]'
-            || /^192\.168\./.test(host)
-            || /^10\./.test(host)
-            || /^172\.(1[6-9]|2\d|3[01])\./.test(host);
-
-        if (isLocal) {
-            const scheme = window.location.protocol === 'https:' ? 'https' : 'http';
-            return `${scheme}://${host}:8787`;
-        }
-
-        return '';
-    }
-
-    const API_BASE = resolveApiBase();
+    const BROKER_URL = String(config.brokerUrl || 'wss://broker.hivemq.com:8884/mqtt').trim();
+    const TOPIC_PREFIX = String(config.topicPrefix || '').trim().replace(/^\/+|\/+$/g, '');
+    const MESSAGE_PREFIX = TOPIC_PREFIX ? `${TOPIC_PREFIX}/msg/` : '';
+    const SUBSCRIBE_TOPIC = TOPIC_PREFIX ? `${TOPIC_PREFIX}/msg/+` : '';
+    const HISTORY_TTL_SECONDS = Math.max(60, Math.round((Number(config.historyHours) || 12) * 3600));
 
     function readStorage(key, fallback) {
         try {
@@ -81,15 +58,20 @@
         return `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
     }
 
+    function createMqttClientId() {
+        return `qwm-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    }
+
+    function createMessageId() {
+        return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
     const clientId = readStorage(STORAGE_CLIENT, '') || createClientId();
     writeStorage(STORAGE_CLIENT, clientId);
 
     const seen = new Set();
-    let latestId = 0;
-    let eventSource = null;
-    let reconnectTimer = 0;
+    let client = null;
     let sending = false;
-    let historyLoaded = false;
 
     const timeFormatter = new Intl.DateTimeFormat('ru-RU', {
         hour: '2-digit',
@@ -134,12 +116,47 @@
         return value ? value.charAt(0).toUpperCase() : '?';
     }
 
+    function parseMessage(topic, payload) {
+        if (typeof topic !== 'string' || !topic.startsWith(MESSAGE_PREFIX)) {
+            return null;
+        }
+
+        let data;
+        try {
+            data = JSON.parse(payload.toString());
+        } catch {
+            return null;
+        }
+
+        if (!data || data.v !== 1 || typeof data.name !== 'string' || typeof data.text !== 'string') {
+            return null;
+        }
+
+        const text = data.text.slice(0, MAX_TEXT);
+        if (!text.trim()) return null;
+
+        const topicId = topic.slice(MESSAGE_PREFIX.length);
+        const timestamp = Number(data.ts);
+        const createdAt = Number.isFinite(timestamp) && timestamp > 0
+            ? new Date(timestamp).toISOString()
+            : new Date().toISOString();
+
+        return {
+            id: String(data.id || topicId || `msg-${Date.now()}`),
+            name: data.name.trim().slice(0, MAX_NAME) || 'гость',
+            text,
+            clientId: typeof data.clientId === 'string' ? data.clientId.slice(0, 80) : '',
+            createdAt
+        };
+    }
+
     function createMessageNode(message) {
         const own = message.clientId && message.clientId === clientId;
 
         const row = document.createElement('article');
         row.className = `message${own ? ' message--own' : ''}`;
         row.dataset.id = String(message.id);
+        row.dataset.time = String(new Date(message.createdAt).getTime() || 0);
 
         const avatar = document.createElement('span');
         avatar.className = 'message__avatar';
@@ -173,25 +190,26 @@
     }
 
     function insertMessage(message) {
-        if (!message || !Number.isSafeInteger(message.id) || seen.has(message.id)) {
+        if (!message || !message.id || seen.has(String(message.id))) {
             return false;
         }
 
-        seen.add(message.id);
-        latestId = Math.max(latestId, message.id);
-
+        seen.add(String(message.id));
         const node = createMessageNode(message);
-        const existing = elements.messages.querySelectorAll('.message');
-        let next = null;
+        const messageTime = Number(node.dataset.time) || 0;
 
-        for (const item of existing) {
-            if (Number(item.dataset.id) > message.id) {
-                next = item;
+        let inserted = false;
+        for (const existing of elements.messages.querySelectorAll('.message')) {
+            const existingTime = Number(existing.dataset.time) || 0;
+            if (existingTime > messageTime) {
+                elements.messages.insertBefore(node, existing);
+                inserted = true;
                 break;
             }
         }
-
-        elements.messages.insertBefore(node, next);
+        if (!inserted) {
+            elements.messages.appendChild(node);
+        }
 
         if (elements.emptyState) {
             elements.emptyState.hidden = true;
@@ -214,8 +232,9 @@
     }
 
     function receiveMessage(message, forceScroll) {
+        if (!message) return;
         const near = isNearBottom();
-        const own = message && message.clientId === clientId;
+        const own = message.clientId === clientId;
         if (insertMessage(message)) {
             if (forceScroll || near || own) {
                 requestAnimationFrame(() => scrollToBottom(true));
@@ -223,116 +242,116 @@
         }
     }
 
-    async function loadHistory(options) {
-        const settings = options || {};
-        const response = await fetch(`${API_BASE}/api/messages?limit=200`, {
-            headers: { Accept: 'application/json' },
-            cache: 'no-store'
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-        const list = Array.isArray(data.messages) ? data.messages : [];
-        for (const message of list) {
-            insertMessage(message);
-        }
-        if (Number.isSafeInteger(data.latestId)) {
-            latestId = Math.max(latestId, data.latestId);
-        }
-
-        historyLoaded = true;
-        if (!settings.keepScroll) {
-            requestAnimationFrame(() => scrollToBottom(false));
-        }
+    function handleIncoming(topic, payload) {
+        const message = parseMessage(topic, payload);
+        if (message) receiveMessage(message, false);
     }
 
-    function closeStream() {
-        if (reconnectTimer) {
-            clearTimeout(reconnectTimer);
-            reconnectTimer = 0;
-        }
-        if (eventSource) {
-            eventSource.close();
-            eventSource = null;
-        }
-    }
-
-    function connectStream() {
-        closeStream();
-
-        if (!API_BASE) return;
-
-        setStatus('connecting', 'подключение…');
-        const source = new EventSource(`${API_BASE}/api/stream?since=${latestId}`);
-        eventSource = source;
-
-        source.onopen = () => {
-            if (eventSource !== source) return;
-            setStatus('connected', 'в сети');
-        };
-
-        source.addEventListener('hello', (event) => {
-            if (eventSource !== source) return;
+    function closeClient() {
+        if (client) {
+            const oldClient = client;
+            client = null;
             try {
-                const data = JSON.parse(event.data);
-                const list = Array.isArray(data.messages) ? data.messages : [];
-                for (const message of list) {
-                    insertMessage(message);
-                }
-                if (Number.isSafeInteger(data.latestId)) {
-                    latestId = Math.max(latestId, data.latestId);
-                }
-                if (list.length > 0) {
-                    requestAnimationFrame(() => scrollToBottom(false));
+                oldClient.end(true);
+            } catch {
+                // Ignore shutdown errors.
+            }
+        }
+    }
+
+    function connect() {
+        closeClient();
+        setStatus('connecting', 'подключение…');
+        showError('');
+
+        if (!window.mqtt || typeof window.mqtt.connect !== 'function') {
+            setStatus('error', 'нет связи');
+            showError('Не удалось загрузить модуль чата. Обнови страницу.');
+            return;
+        }
+
+        let nextClient;
+        try {
+            nextClient = window.mqtt.connect(BROKER_URL, {
+                clientId: createMqttClientId(),
+                clean: true,
+                protocolVersion: 5,
+                reconnectPeriod: 3000,
+                connectTimeout: 10000,
+                keepalive: 30
+            });
+        } catch {
+            setStatus('error', 'нет связи');
+            showError('Не удалось подключиться к чату. Проверь соединение.');
+            return;
+        }
+
+        client = nextClient;
+
+        nextClient.on('connect', () => {
+            if (client !== nextClient) return;
+            setStatus('connecting', 'подключение…');
+            nextClient.subscribe(SUBSCRIBE_TOPIC, { qos: 1 }, (error) => {
+                if (client !== nextClient) return;
+                if (error) {
+                    setStatus('error', 'нет связи');
+                    showError('Не удалось подключиться к чату. Проверь соединение.');
+                    return;
                 }
                 setStatus('connected', 'в сети');
                 showError('');
-            } catch {
-                setStatus('error', 'ошибка данных');
-            }
+            });
         });
 
-        source.addEventListener('message', (event) => {
-            if (eventSource !== source) return;
-            try {
-                receiveMessage(JSON.parse(event.data), false);
-            } catch {
-                // Ignore a malformed event and keep the stream alive.
-            }
-        });
-
-        source.onerror = () => {
-            if (eventSource !== source) return;
+        nextClient.on('reconnect', () => {
+            if (client !== nextClient) return;
             setStatus('reconnecting', 'переподключение…');
+        });
 
-            if (source.readyState === EventSource.CLOSED) {
-                source.close();
-                eventSource = null;
-                reconnectTimer = window.setTimeout(connectStream, 3000);
-            }
-        };
+        nextClient.on('offline', () => {
+            if (client !== nextClient) return;
+            setStatus('reconnecting', 'переподключение…');
+        });
+
+        nextClient.on('close', () => {
+            if (client !== nextClient) return;
+            setStatus('reconnecting', 'переподключение…');
+        });
+
+        nextClient.on('error', () => {
+            if (client !== nextClient) return;
+            setStatus('error', 'нет связи');
+            showError('Нет связи с чатом. Проверь соединение.');
+        });
+
+        nextClient.on('message', (topic, payload) => {
+            if (client !== nextClient) return;
+            handleIncoming(topic, payload);
+        });
     }
 
-    async function refresh() {
-        if (!API_BASE) return;
+    function refresh() {
+        if (!client || !client.connected) {
+            connect();
+            return;
+        }
 
+        const activeClient = client;
         setStatus('connecting', 'обновление…');
         showError('');
 
-        try {
-            await loadHistory({ keepScroll: true });
-            if (!eventSource || eventSource.readyState === EventSource.CLOSED) {
-                connectStream();
-            } else {
+        activeClient.unsubscribe(SUBSCRIBE_TOPIC, () => {
+            if (client !== activeClient) return;
+            activeClient.subscribe(SUBSCRIBE_TOPIC, { qos: 1 }, (error) => {
+                if (client !== activeClient) return;
+                if (error) {
+                    setStatus('error', 'нет связи');
+                    showError('Не удалось загрузить сообщения. Проверь соединение.');
+                    return;
+                }
                 setStatus('connected', 'в сети');
-            }
-        } catch {
-            setStatus('error', 'нет связи');
-            showError('Не удалось загрузить сообщения. Проверь, что backend запущен.');
-        }
+            });
+        });
     }
 
     function updateCharCount() {
@@ -346,6 +365,45 @@
         input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
     }
 
+    function publishMessage(topic, payload) {
+        return new Promise((resolve, reject) => {
+            if (!client || !client.connected) {
+                reject(new Error('Нет соединения с чатом. Подожди секунду и попробуй снова.'));
+                return;
+            }
+
+            let settled = false;
+            const timer = window.setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                reject(new Error('Чат не ответил. Попробуй ещё раз.'));
+            }, 10000);
+
+            try {
+                client.publish(
+                    topic,
+                    payload,
+                    {
+                        qos: 1,
+                        retain: true,
+                        properties: { messageExpiryInterval: HISTORY_TTL_SECONDS }
+                    },
+                    (error) => {
+                        if (settled) return;
+                        settled = true;
+                        clearTimeout(timer);
+                        if (error) reject(error);
+                        else resolve();
+                    }
+                );
+            } catch (error) {
+                clearTimeout(timer);
+                settled = true;
+                reject(error);
+            }
+        });
+    }
+
     async function sendMessage() {
         if (sending) return;
 
@@ -356,44 +414,43 @@
             return;
         }
 
-        if (!API_BASE) {
-            showError('Backend не настроен. Укажи apiBase в messenger/config.js.');
+        if (!TOPIC_PREFIX) {
+            showError('Чат не настроен: укажи topicPrefix в messenger/config.js.');
+            return;
+        }
+
+        if (!client || !client.connected) {
+            showError('Нет соединения с чатом. Подожди секунду и попробуй снова.');
             return;
         }
 
         const name = (elements.nameInput.value || '').trim().slice(0, MAX_NAME);
         writeStorage(STORAGE_NAME, name);
 
+        const id = createMessageId();
+        const topic = `${MESSAGE_PREFIX}${id}`;
+        const payload = {
+            v: 1,
+            id,
+            name,
+            text,
+            clientId,
+            ts: Date.now()
+        };
+
         sending = true;
         elements.sendButton.disabled = true;
         showError('');
 
         try {
-            const response = await fetch(`${API_BASE}/api/messages`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json'
-                },
-                body: JSON.stringify({ name, text, clientId })
-            });
-
-            const data = await response.json().catch(() => ({}));
-
-            if (!response.ok) {
-                if (response.status === 429) {
-                    const wait = Number(data.retryAfter) || 1;
-                    throw new Error(`Слишком часто. Попробуй через ${wait} с.`);
-                }
-                throw new Error(data.message || `Не удалось отправить (HTTP ${response.status}).`);
-            }
-
+            await publishMessage(topic, JSON.stringify(payload));
             elements.messageInput.value = '';
             updateCharCount();
             resizeInput();
-            receiveMessage(data, true);
+            const message = parseMessage(topic, JSON.stringify(payload));
+            if (message) receiveMessage(message, true);
         } catch (error) {
-            showError(error.message || 'Ошибка сети. Попробуй ещё раз.');
+            showError(error && error.message ? error.message : 'Не удалось отправить. Попробуй ещё раз.');
         } finally {
             sending = false;
             elements.sendButton.disabled = false;
@@ -410,9 +467,9 @@
         updateCharCount();
         resizeInput();
 
-        if (!API_BASE) {
-            setStatus('error', 'backend не настроен');
-            showError('Укажи apiBase в messenger/config.js — иначе фронтенд не знает, куда отправлять сообщения.');
+        if (!TOPIC_PREFIX) {
+            setStatus('error', 'чат не настроен');
+            showError('Укажи topicPrefix в messenger/config.js.');
             return;
         }
 
@@ -446,17 +503,7 @@
             elements.refreshButton.addEventListener('click', refresh);
         }
 
-        setStatus('connecting', 'подключение…');
-
-        loadHistory()
-            .then(() => {
-                connectStream();
-            })
-            .catch(() => {
-                setStatus('error', 'нет связи');
-                showError('Backend недоступен. Проверь, что он запущен на порту 8787.');
-                connectStream();
-            });
+        connect();
     }
 
     initialize();
