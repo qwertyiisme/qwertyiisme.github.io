@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="messenger.css?v=20261222-notify">
+    <link rel="stylesheet" href="messenger.css?v=20261224-replies-reactions">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -73,6 +73,14 @@
             </div>
 
             <form class="messenger-composer" id="composer" novalidate>
+                <div class="messenger-reply" id="replyPreview" hidden>
+                    <div class="messenger-reply__content">
+                        <span class="messenger-reply__eyebrow">ответ</span>
+                        <span class="messenger-reply__author" id="replyAuthor"></span>
+                        <span class="messenger-reply__text" id="replyText"></span>
+                    </div>
+                    <button class="messenger-reply__cancel" id="replyCancel" type="button" aria-label="Отменить ответ" title="Отменить ответ">×</button>
+                </div>
                 <div class="messenger-composer__row">
                     <label class="messenger-field messenger-field--name">
                         <span class="sr-only">Имя</span>
@@ -99,7 +107,7 @@
 
     <script src="../script.js"></script>
     <script src="vendor/mqtt.min.js?v=5.10.4"></script>
-    <script src="config.js?v=20261222-notify"></script>
-    <script src="messenger.js?v=20261222-notify"></script>
+    <script src="config.js?v=20261224-replies-reactions"></script>
+    <script src="messenger.js?v=20261224-replies-reactions"></script>
 </body>
 </html>
