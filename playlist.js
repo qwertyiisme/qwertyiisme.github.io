@@ -18,6 +18,12 @@ window.SITE_PLAYLIST = [
         cover: 'music/covers/03-nailyy-sophie-is-my-kitty-super-slowed.jpg'
     },
     {
+        title: 'dont reach my heart',
+        artist: 'deashou crueshi',
+        src: 'music/21-deashou-crueshi-dont-reach-my-heart.mp3',
+        cover: 'music/covers/21-deashou-crueshi-dont-reach-my-heart.jpg'
+    },
+    {
         title: 'Paparazzi',
         artist: 'Lady Gaga',
         src: 'music/04-lady-gaga-paparazzi-haneditx-remix.mp3',
@@ -118,11 +124,5 @@ window.SITE_PLAYLIST = [
         artist: 'dabbackwood/volhey',
         src: 'music/20-dabbackwood-volhey-da-poshlo-vsyo.mp3',
         cover: 'music/covers/20-dabbackwood-volhey-da-poshlo-vsyo.jpg'
-    },
-    {
-        title: 'dont reach my heart',
-        artist: 'deashou crueshi',
-        src: 'music/21-deashou-crueshi-dont-reach-my-heart.mp3',
-        cover: 'music/covers/21-deashou-crueshi-dont-reach-my-heart.jpg'
     }
 ];
