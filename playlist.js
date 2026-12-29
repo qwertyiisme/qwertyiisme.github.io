@@ -124,5 +124,11 @@ window.SITE_PLAYLIST = [
         artist: 'dabbackwood/volhey',
         src: 'music/20-dabbackwood-volhey-da-poshlo-vsyo.mp3',
         cover: 'music/covers/20-dabbackwood-volhey-da-poshlo-vsyo.jpg'
+    },
+    {
+        title: 'ЕВА17',
+        artist: 'БОЕВЫЕ SEXY РОБОТЫ',
+        src: 'music/22-boevye-sexy-roboty-eva17.mp3',
+        cover: 'music/covers/22-boevye-sexy-roboty-eva17.jpg'
     }
 ];
